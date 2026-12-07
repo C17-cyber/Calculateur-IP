@@ -76,7 +76,7 @@ Les tâches et leur progression sont suivies dans les **Issues** et le **GitHub 
 
 ## 05 / Progression
 
-- [ ] Interface HTML/CSS
+- [x] Interface HTML/CSS
 - [ ] Calcul IPv4
 - [ ] Calcul des sous-réseaux
 - [ ] Tests et documentation
