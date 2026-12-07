@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Calculateur IP : calcul IPv4 et découpage de sous-réseaux, directement dans le navigateur." />
+  <meta name="theme-color" content="#050c1d" />
+  <title>Calculateur IP · C17 Network Lab</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="shell">
+    <!-- ============ Barre latérale / navigation ============ -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" data-route="accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5" />
+            <circle cx="16" cy="9" r="3" fill="currentColor" />
+            <circle cx="8" cy="22" r="3" fill="currentColor" />
+            <circle cx="24" cy="22" r="3" fill="currentColor" />
+            <path d="M16 12v4M16 16l-6.5 4M16 16l6.5 4" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Calculateur IP</strong>
+          <small>C17 Network Lab</small>
+        </span>
+      </a>
+
+      <nav class="nav">
+        <a class="nav-link" href="#accueil" data-route="accueil">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" /></svg>
+          <span>Accueil</span>
+        </a>
+        <a class="nav-link" href="#ipv4" data-route="ipv4">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h4M7 13h10M7 17h6" /></svg>
+          <span>Calcul IPv4</span>
+        </a>
+        <a class="nav-link" href="#sous-reseaux" data-route="sous-reseaux">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1" /><rect x="3" y="16" width="6" height="5" rx="1" /><rect x="15" y="16" width="6" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" /></svg>
+          <span>Sous-réseaux</span>
+        </a>
+        <a class="nav-link" href="#equipe" data-route="equipe">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5" /></svg>
+          <span>Projet &amp; équipe</span>
+        </a>
+      </nav>
+
+      <div class="modules" aria-label="État des modules de calcul">
+        <p class="modules-title">Modules</p>
+        <div class="module-status" data-module="ipv4">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="module-name">IPv4</span>
+          <span class="module-state">Vérification…</span>
+        </div>
+        <div class="module-status" data-module="subnet">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="module-name">Sous-réseaux</span>
+          <span class="module-state">Vérification…</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ Contenu ============ -->
+    <main id="contenu" class="main" tabindex="-1">
+
+      <!-- ---------- Accueil ---------- -->
+      <section class="view" id="view-accueil" data-view="accueil" aria-labelledby="t-accueil">
+        <header class="hero">
+          <p class="eyebrow">Outil réseau · IPv4 · CIDR</p>
+          <h1 id="t-accueil">Calculateur <span class="accent">IP</span></h1>
+          <p class="lead">Retrouvez en un instant l'adresse réseau, le broadcast, la plage d'hôtes et découpez vos réseaux en sous-réseaux. Tout se passe dans votre navigateur, sans serveur.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ipv4" data-route="ipv4">Commencer un calcul</a>
+            <a class="btn btn-ghost" href="#sous-reseaux" data-route="sous-reseaux">Découper un réseau</a>
+          </div>
+
+          <div class="hero-terminal" aria-hidden="true">
+            <div class="term-bar"><i></i><i></i><i></i><span>c17@netlab:~</span></div>
+            <pre><span class="t-prompt">$</span> ipcalc <span class="t-ip">192.168.1.10/24</span>
+<span class="t-key">réseau     </span> 192.168.1.0
+<span class="t-key">broadcast  </span> 192.168.1.255
+<span class="t-key">plage      </span> 192.168.1.1 → 192.168.1.254
+<span class="t-key">hôtes      </span> <span class="t-num">254</span><span class="caret"></span></pre>
+          </div>
+        </header>
+
+        <div class="feature-grid">
+          <a class="feature-card" href="#ipv4" data-route="ipv4">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h4M7 13h10M7 17h6" /></svg>
+            </span>
+            <h2>Calcul IPv4</h2>
+            <p>Adresse réseau, broadcast, première et dernière IP utilisables, nombre d'hôtes.</p>
+            <span class="feature-link">Ouvrir le module →</span>
+          </a>
+          <a class="feature-card" href="#sous-reseaux" data-route="sous-reseaux">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1" /><rect x="3" y="16" width="6" height="5" rx="1" /><rect x="15" y="16" width="6" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" /></svg>
+            </span>
+            <h2>Sous-réseaux</h2>
+            <p>Découpage d'un réseau, nouveaux masques CIDR et plages d'adresses de chaque sous-réseau.</p>
+            <span class="feature-link">Ouvrir le module →</span>
+          </a>
+          <div class="feature-card is-static">
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.2 8 9 4.6-.8 8-4.6 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            <h2>100 % local</h2>
+            <p>Aucune donnée n'est envoyée sur Internet. Ouvrez simplement <code>index.html</code> dans un navigateur.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Calcul IPv4 ---------- -->
+      <section class="view" id="view-ipv4" data-view="ipv4" aria-labelledby="t-ipv4" hidden>
+        <header class="view-head">
+          <p class="eyebrow">Module 01</p>
+          <h1 id="t-ipv4">Calcul IPv4</h1>
+          <p class="lead">Saisissez une adresse IPv4 et son masque CIDR pour obtenir les informations du réseau.</p>
+        </header>
+
+        <div class="layout-2">
+          <form class="panel form-panel" id="form-ipv4" novalidate>
+            <h2 class="panel-title">Paramètres</h2>
+
+            <div class="field">
+              <label for="ipv4-ip">Adresse IP</label>
+              <input id="ipv4-ip" name="ip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                     placeholder="192.168.1.10" aria-describedby="ipv4-ip-hint" required />
+              <p class="hint" id="ipv4-ip-hint">Quatre octets séparés par des points.</p>
+            </div>
+
+            <div class="field">
+              <label for="ipv4-cidr">Masque CIDR</label>
+              <div class="cidr-input">
+                <span class="cidr-prefix" aria-hidden="true">/</span>
+                <input id="ipv4-cidr" name="cidr" type="number" min="0" max="32" step="1" inputmode="numeric"
+                       placeholder="24" aria-describedby="ipv4-cidr-hint" required />
+              </div>
+              <p class="hint" id="ipv4-cidr-hint">Valeur entre 0 et 32.</p>
+            </div>
+
+            <div class="bitbar" data-bitbar="ipv4-cidr" aria-hidden="true"></div>
+            <p class="bitbar-legend"><span class="lg-net">Partie réseau</span><span class="lg-host">Partie hôte</span></p>
+
+            <p class="form-error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Calculer</button>
+              <button class="btn btn-ghost" type="reset">Effacer</button>
+            </div>
+          </form>
+
+          <div class="panel results-panel" aria-live="polite">
+            <div class="panel-head">
+              <h2 class="panel-title">Résultats</h2>
+              <span class="badge" id="ipv4-badge" hidden></span>
+            </div>
+
+            <div class="results-state" id="ipv4-state">
+              <p>Les résultats s'afficheront ici après le calcul.</p>
+            </div>
+
+            <dl class="result-grid" id="ipv4-results">
+              <div class="result-card" data-key="adresse_reseau">
+                <dt>Adresse réseau</dt><dd>—</dd>
+              </div>
+              <div class="result-card" data-key="adresse_broadcast">
+                <dt>Broadcast</dt><dd>—</dd>
+              </div>
+              <div class="result-card" data-key="premiere_ip_utile">
+                <dt>Première IP utilisable</dt><dd>—</dd>
+              </div>
+              <div class="result-card" data-key="derniere_ip_utile">
+                <dt>Dernière IP utilisable</dt><dd>—</dd>
+              </div>
+              <div class="result-card is-wide is-highlight" data-key="nombre_hotes_utilisables">
+                <dt>Hôtes utilisables</dt><dd>—</dd>
+              </div>
+              <div class="result-card" data-key="masque_decimal">
+                <dt>Masque décimal</dt><dd>—</dd>
+              </div>
+              <div class="result-card" data-key="cidr">
+                <dt>Notation CIDR</dt><dd>—</dd>
+              </div>
+            </dl>
+
+            <div class="extra-info" id="ipv4-extra" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Sous-réseaux ---------- -->
+      <section class="view" id="view-sous-reseaux" data-view="sous-reseaux" aria-labelledby="t-subnet" hidden>
+        <header class="view-head">
+          <p class="eyebrow">Module 02</p>
+          <h1 id="t-subnet">Découpage en sous-réseaux</h1>
+          <p class="lead">Indiquez un réseau et le nombre de sous-réseaux souhaités pour obtenir les nouveaux masques et les plages d'adresses.</p>
+        </header>
+
+        <form class="panel form-panel form-inline" id="form-subnet" novalidate>
+          <div class="field">
+            <label for="subnet-ip">Adresse réseau</label>
+            <input id="subnet-ip" name="ip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"
+                   placeholder="192.168.1.0" required />
+          </div>
+          <div class="field field-sm">
+            <label for="subnet-cidr">Masque CIDR</label>
+            <div class="cidr-input">
+              <span class="cidr-prefix" aria-hidden="true">/</span>
+              <input id="subnet-cidr" name="cidr" type="number" min="0" max="32" step="1" inputmode="numeric"
+                     placeholder="24" required />
+            </div>
+          </div>
+          <div class="field field-sm">
+            <label for="subnet-count">Nombre de sous-réseaux</label>
+            <input id="subnet-count" name="count" type="number" min="1" step="1" inputmode="numeric"
+                   placeholder="4" required />
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Découper</button>
+            <button class="btn btn-ghost" type="reset">Effacer</button>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+        </form>
+
+        <div class="panel results-panel" aria-live="polite">
+          <div class="panel-head">
+            <h2 class="panel-title">Plan d'adressage</h2>
+            <span class="badge" id="subnet-badge" hidden></span>
+          </div>
+
+          <div class="results-state" id="subnet-state">
+            <p>Le tableau des sous-réseaux s'affichera ici.</p>
+          </div>
+
+          <div class="summary-row" id="subnet-summary" hidden>
+            <div class="summary-item"><span>Réseau d'origine</span><strong data-sum="reseau_origine">—</strong></div>
+            <div class="summary-item"><span>Nouveau masque</span><strong data-sum="nouveau_cidr">—</strong></div>
+            <div class="summary-item"><span>Masque décimal</span><strong data-sum="nouveau_masque">—</strong></div>
+            <div class="summary-item"><span>Hôtes / sous-réseau</span><strong data-sum="hotes_par_sous_reseau">—</strong></div>
+          </div>
+
+          <div class="table-wrap" id="subnet-table-wrap" hidden>
+            <table class="data-table">
+              <caption class="sr-only">Liste des sous-réseaux calculés</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Réseau</th>
+                  <th scope="col">Première IP</th>
+                  <th scope="col">Dernière IP</th>
+                  <th scope="col">Broadcast</th>
+                  <th scope="col" class="num">Hôtes</th>
+                </tr>
+              </thead>
+              <tbody id="subnet-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Projet & équipe ---------- -->
+      <section class="view" id="view-equipe" data-view="equipe" aria-labelledby="t-team" hidden>
+        <header class="view-head">
+          <p class="eyebrow">Projet collaboratif</p>
+          <h1 id="t-team">Projet &amp; équipe</h1>
+          <p class="lead">Une tâche par personne, une branche Git, une Pull Request, une relecture, puis la fusion dans <code>main</code>.</p>
+        </header>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <span class="avatar" aria-hidden="true">M</span>
+            <h2>Marwan · C17</h2>
+            <p class="role">Leader du projet</p>
+            <p>Interface HTML/CSS et coordination du groupe.</p>
+            <code class="branch">marwan-interface</code>
+          </article>
+          <article class="team-card">
+            <span class="avatar" aria-hidden="true">T</span>
+            <h2>Tom</h2>
+            <p class="role">Développement</p>
+            <p>Calculateur IPv4.</p>
+            <code class="branch">tom-ipv4</code>
+          </article>
+          <article class="team-card">
+            <span class="avatar" aria-hidden="true">S</span>
+            <h2>Socrates</h2>
+            <p class="role">Développement</p>
+            <p>Calculateur de sous-réseaux.</p>
+            <code class="branch">socrates-subnet</code>
+          </article>
+          <article class="team-card">
+            <span class="avatar" aria-hidden="true">S</span>
+            <h2>Samy</h2>
+            <p class="role">Qualité &amp; documentation</p>
+            <p>Tests, vérifications et README.</p>
+            <code class="branch">samy-tests</code>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Calculateur IP · C17 Network Lab</span>
+        <span>HTML · CSS · JavaScript — aucun serveur requis</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Pont d'intégration entre l'interface et les modules de calcul (voir docs/INTEGRATION.md) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
